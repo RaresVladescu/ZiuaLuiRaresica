@@ -99,12 +99,12 @@ Apoi rulează din nou `npm run db:setup`.
 2. Intră în **SQL Editor**, deschide `supabase/schema.sql`, copiază tot conținutul și rulează-l. Fișierul este idempotent: poți rula din nou fără să pierzi jucătorii.
 3. Mergi la **Project Settings → Database → Connection string**.
 4. Alege **Transaction pooler** (portul `6543`) și copiază string-ul.
-5. Înlocuiește `[YOUR-PASSWORD]` cu parola bazei de date. Păstrează `?sslmode=require`.
+5. Înlocuiește `[YOUR-PASSWORD]` cu parola bazei de date. **Nu adăuga `?sslmode=require`** — aplicația setează SSL-ul explicit, iar `pg` 8.23 tratează `sslmode=require` ca verificare strictă a certificatului, ceea ce poate da `SELF_SIGNED_CERT_IN_CHAIN` cu pooler-ul Supabase.
 
 Exemplu:
 
 ```dotenv
-DATABASE_URL="postgresql://postgres.abcdefgh:parola-mea@aws-0-eu-central-1.pooler.supabase.com:6543/postgres?sslmode=require"
+DATABASE_URL="postgresql://postgres.abcdefgh:parola-mea@aws-0-eu-central-1.pooler.supabase.com:6543/postgres"
 ```
 
 Aplicația folosește conexiunea directă la Postgres, nu API-ul REST al Supabase. Tabelele au RLS activat și accesul pentru `anon` / `authenticated` este blocat intenționat; nu ai nevoie de chei `anon` sau `service_role`.
@@ -203,7 +203,7 @@ Completează `.env.local` local sau variabilele de mediu în Vercel.
 Generează un secret mai lung cu `openssl rand -base64 48`.
 
 **Eroare de conexiune la Supabase**
-Folosește connection string-ul **Transaction pooler** (port `6543`), nu conexiunea directă (port `5432`), mai ales pe Vercel. Verifică să fi înlocuit parola și să păstrezi `?sslmode=require`.
+Folosește connection string-ul **Transaction pooler** (port `6543`), nu conexiunea directă (port `5432`), mai ales pe Vercel. Verifică să fi înlocuit parola. Nu adăuga `?sslmode=require` — poate produce `SELF_SIGNED_CERT_IN_CHAIN`; aplicația setează SSL-ul explicit.
 
 **Build-ul pică la descărcarea fonturilor**
 Next.js descarcă fonturile Google la build. Rulează build-ul cu acces la internet sau deployează pe Vercel.
