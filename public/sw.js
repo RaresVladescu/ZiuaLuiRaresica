@@ -1,0 +1,38 @@
+// Service worker minimal: permite instalarea ca PWA și afișează o pagină
+// prietenoasă când pică internetul. Nu cachează pagini private.
+const CACHE_NAME = "zlr-offline-v1";
+const OFFLINE_URL = "/offline.html";
+const PRECACHE = [OFFLINE_URL, "/logo.jpg"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting())
+      .catch(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
+      )
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  if (event.request.mode !== "navigate") return;
+
+  event.respondWith(
+    fetch(event.request).catch(async () => {
+      const cached = await caches.match(OFFLINE_URL);
+      return cached || Response.error();
+    }),
+  );
+});

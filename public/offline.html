@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080A" />
+    <title>Offline · ZiuaLuiRaresica</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page: #07080a;
+        --ink: #f5f2e9;
+        --muted: #a8a79d;
+        --acid: #d9ff57;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(217, 255, 87, 0.1), transparent 55%),
+          radial-gradient(circle at 90% 100%, rgba(198, 181, 255, 0.08), transparent 55%),
+          var(--page);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 380px;
+        text-align: center;
+      }
+      img {
+        width: 72px;
+        height: 72px;
+        border-radius: 999px;
+        object-fit: cover;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+      }
+      .eyebrow {
+        margin: 28px 0 0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 12px 0 0;
+        font-size: 34px;
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+      p {
+        margin: 14px 0 0;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      button {
+        margin-top: 26px;
+        height: 48px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--acid);
+        color: #0b0d05;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .hint {
+        margin-top: 18px;
+        font-size: 11px;
+        color: #73736b;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/logo.jpg" alt="ZiuaLuiRaresica" />
+      <p class="eyebrow">Semnale slabe</p>
+      <h1>Ești offline.</h1>
+      <p>
+        Misiunea rămâne secretă până revine internetul. Nu pierzi nimic — scorul stă
+        pe server.
+      </p>
+      <button type="button" onclick="location.reload()">Reîncarcă</button>
+      <p class="hint">Dacă nu revine, caută WiFi-ul sau pe cineva cu 5G.</p>
+    </main>
+  </body>
+</html>
