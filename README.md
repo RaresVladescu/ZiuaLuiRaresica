@@ -2,6 +2,8 @@
 
 Aplicație web de petrecere pentru ziua lui Rareșica: fiecare invitat primește o misiune secretă, o îndeplinește fără să fie prins, iar clasamentul se actualizează live. Totul merge pe încredere — fără dovezi, fără filmări.
 
+**Live:** https://ziua-lui-raresica.vercel.app · **Admin:** https://ziua-lui-raresica.vercel.app/admin
+
 ## Ce face aplicația
 
 - **Cont cu email + parolă** și nume de utilizator unic. Scorul și misiunea curentă se salvează în PostgreSQL, deci rămân la reîncărcare sau pe alt telefon.
