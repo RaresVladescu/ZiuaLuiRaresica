@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ZiuaLuiRaresica",
     short_name: "ZiuaLuiRaresica",
     description:
-      "50 de misiuni secrete, un clasament live și skip doar dacă țipi în microfon. Pe încredere.",
+      "60 de misiuni secrete, un clasament live și skip doar dacă țipi în microfon. Pe încredere.",
     start_url: "/",
     scope: "/",
     display: "standalone",

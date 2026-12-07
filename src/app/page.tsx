@@ -44,7 +44,7 @@ const STEPS = [
 ];
 
 const MARQUEE_ITEMS = [
-  "50 de misiuni",
+  "60 de misiuni",
   "5 categorii",
   "1 clasament live",
   "0 dovezi",
@@ -85,7 +85,7 @@ export default async function HomePage() {
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-                50 de misiuni secrete, un clasament live și o singură regulă: fă-o fără
+                60 de misiuni secrete, un clasament live și o singură regulă: fă-o fără
                 să te faci prins. Clasamentul e pe bune. Demnitatea e opțională.
               </p>
 
@@ -335,7 +335,7 @@ export default async function HomePage() {
           <section id="misiuni" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-20 sm:px-6 lg:pb-28">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="eyebrow">Cele 50</p>
+                <p className="eyebrow">Cele 60</p>
                 <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
                   Cinci feluri de probleme.
                 </h2>
@@ -345,7 +345,7 @@ export default async function HomePage() {
                 </p>
               </div>
               <span className="chip py-1.5 text-muted">
-                <Sparkles className="size-3.5 text-acid" /> 50 de misiuni în total
+                <Sparkles className="size-3.5 text-acid" /> 60 de misiuni în total
               </span>
             </div>
 

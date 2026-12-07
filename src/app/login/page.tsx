@@ -57,7 +57,7 @@ export default async function LoginPage() {
                 „Nimeni nu știe ce ai de făcut. Nimeni nu trebuie să afle.”
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.16em] text-white/55">
-                <span>50 de misiuni</span>
+                <span>60 de misiuni</span>
                 <span aria-hidden="true">·</span>
                 <span>clasament live</span>
                 <span aria-hidden="true">·</span>

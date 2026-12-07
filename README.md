@@ -7,12 +7,12 @@ Aplicație web de petrecere pentru ziua lui Rareșica: fiecare invitat primește
 ## Ce face aplicația
 
 - **Cont cu email + parolă** și nume de utilizator unic. Scorul și misiunea curentă se salvează în PostgreSQL, deci rămân la reîncărcare sau pe alt telefon.
-- **50 de misiuni** în 5 categorii: Social & Convingere, Fizic & Observație, Limbaj & Capcane Verbale, Haotic & 21+, Boss Level.
+- **60 de misiuni** în 5 categorii: Social & Convingere, Fizic & Observație, Limbaj & Capcane Verbale, Haotic & 21+, Boss Level.
 - **Misiune aleasă aleator** la înscriere și după fiecare bifare. Misiunile se pot repeta între jucători.
 - **Bifare pe încredere**: jucătorul confirmă explicit că a făcut misiunea. Scorul crește cu 1, apoi primește o misiune nouă.
 - **Skip doar după ce țipi**. Microfonul ascultă local, calibrează zgomotul de fundal și verifică nivelul vocii. Audio-ul nu pleacă niciodată de pe telefon. Skip-ul nu scade scorul.
 - **Clasament public**, vizibil și fără cont, actualizat automat la 10 secunde. Doar numele și scorul sunt publice.
-- **Panou de admin** protejat cu cod: resetare parole, misiune nouă forțată, ștergere conturi și export CSV.
+- **Panou de admin** protejat cu cod: resetare parole, misiune nouă forțată, scădere de puncte per jucător, resetarea clasamentului la 0, ștergere conturi și export CSV.
 - **PWA**: se poate adăuga pe ecranul principal; există pagină offline minimă.
 
 ## Tehnologii
@@ -30,7 +30,7 @@ Aplicație web de petrecere pentru ziua lui Rareșica: fiecare invitat primește
 src/app/            pagini, server actions și API routes
 src/components/     componente UI (misiune, skip, clasament, admin)
 src/lib/            DB, sesiuni, auth, misiuni, validare
-supabase/schema.sql schema + toate cele 50 de misiuni
+supabase/schema.sql schema + toate cele 60 de misiuni
 scripts/db-setup.mjs aplică schema în baza de date
 public/             logo, imagini, iconițe PWA, service worker
 ```
@@ -65,7 +65,7 @@ openssl rand -base64 48   # SESSION_SECRET
 openssl rand -base64 24   # ADMIN_CODE
 ```
 
-Aplică schema și cele 50 de misiuni:
+Aplică schema și cele 60 de misiuni:
 
 ```bash
 npm run db:setup

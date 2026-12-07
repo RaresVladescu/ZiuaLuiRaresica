@@ -60,7 +60,7 @@ begin
 end $$;
 
 -- ============================================================
---  Misiuni (50)
+--  Misiuni (60)
 -- ============================================================
 
 insert into public.missions (id, text, category, sort_order) values
@@ -117,7 +117,19 @@ insert into public.missions (id, text, category, sort_order) values
   ('jos-langa-scaun', 'Așază-te pe jos (pe covor/canapea/trepte) lângă cineva care stă pe scaun și continuă discuția ca și cum ar fi cel mai firesc lucru din lume.', 'boss', 47),
   ('obiect-buzunar', 'Fă pe cineva să îți dea un obiect din buzunarul sau geanta lui fără să îi spui de ce ai nevoie de el.', 'boss', 48),
   ('propozitie-filozofica', 'Intră într-o conversație existentă, spune o singură propoziție profundă și filozofică, apoi pleacă imediat fără să mai zici nimic.', 'boss', 49),
-  ('esti-ciudat', 'Fă pe cineva să îți spună „Ești ciudat” (sau echivalentul) de bunăvoie, zâmbind.', 'boss', 50)
+  ('esti-ciudat', 'Fă pe cineva să îți spună „Ești ciudat” (sau echivalentul) de bunăvoie, zâmbind.', 'boss', 50),
+
+  -- Misiuni adăugate pe 7 decembrie 2026
+  ('loveste-alex', 'Lovește-l pe Alex (codiță și ochelari).', 'fizic', 51),
+  ('trei-shoturi', 'Convinge o persoană să dea 3 shot-uri cu tine, fără ca tu să dai shot-ul.', 'haotic', 52),
+  ('departe-la-vorbit', 'Convinge o persoană să vină cu tine să vorbiți ceva și mergi cât mai departe.', 'social', 53),
+  ('haina-lui-rares', 'Mergi în camera lui Rares și pune o haină de-a lui pe tine până își dă seama.', 'haotic', 54),
+  ('suvita-dariei', 'Taie-i Dariei o șuviță de păr fără să-și dea seama.', 'haotic', 55),
+  ('tigara-rares', 'Dă-i o țigară lui Rares.', 'social', 56),
+  ('tigara-dariei', 'Dă-i o țigară Dariei.', 'social', 57),
+  ('tigara-alex', 'Dă-i o țigară lui Alex.', 'social', 58),
+  ('hus-hus', 'La finalul fiecărei propoziții, timp de 2 minute, spune „Hus Hus”.', 'limbaj', 59),
+  ('poveste-fictiva', 'Du-te la cineva pe care nu-l cunoști și fă-l să creadă că o poveste fictivă este reală.', 'boss', 60)
 
 on conflict (id) do update set
   text = excluded.text,

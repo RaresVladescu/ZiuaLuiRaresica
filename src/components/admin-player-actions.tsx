@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, KeyRound, Loader2, RefreshCw, Trash2 } from "lucide-react";
+import { Check, Copy, KeyRound, Loader2, Minus, RefreshCw, Trash2 } from "lucide-react";
 
 import {
   deletePlayerAction,
   forceNewMissionAction,
   resetPlayerPasswordAction,
+  subtractPlayerPointsAction,
 } from "@/app/admin/actions";
 
-type Running = "reset" | "mission" | "delete" | null;
+type Running = "reset" | "mission" | "points" | "delete" | null;
 
 export function AdminPlayerActions({
   playerId,
@@ -23,6 +24,7 @@ export function AdminPlayerActions({
   const [error, setError] = useState<string | null>(null);
   const [newPassword, setNewPassword] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [points, setPoints] = useState("1");
 
   async function run(kind: Exclude<Running, null>, task: () => Promise<void>) {
     if (pending) return;
@@ -61,6 +63,30 @@ export function AdminPlayerActions({
       }
       // Reîncărcare completă: router.refresh() poate primi payload-ul RSC
       // dinaintea acțiunii și tabelul rămâne cu misiunea veche.
+      window.location.reload();
+    });
+  }
+
+  function subtractPoints(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const amount = Number(points);
+    if (!Number.isInteger(amount) || amount < 1 || amount > 10_000) {
+      setError("Introdu un număr întreg între 1 și 10000.");
+      return;
+    }
+    if (
+      !window.confirm(
+        `Scazi ${amount} ${amount === 1 ? "punct" : "puncte"} din scorul lui „${username}”?`,
+      )
+    ) {
+      return;
+    }
+    void run("points", async () => {
+      const result = await subtractPlayerPointsAction(playerId, amount);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
       window.location.reload();
     });
   }
@@ -138,6 +164,37 @@ export function AdminPlayerActions({
           )}
         </button>
       </div>
+
+      <form onSubmit={subtractPoints} className="mt-2 flex items-center gap-1.5">
+        <label htmlFor={`points-${playerId}`} className="sr-only">
+          Puncte de scăzut din scorul lui {username}
+        </label>
+        <input
+          id={`points-${playerId}`}
+          type="number"
+          inputMode="numeric"
+          min={1}
+          max={10_000}
+          step={1}
+          value={points}
+          onChange={(event) => setPoints(event.target.value)}
+          disabled={pending}
+          className="field h-9 w-20 px-2.5 text-base"
+        />
+        <button
+          type="submit"
+          disabled={pending}
+          className="btn btn-secondary btn-sm"
+          title="Scade punctele introduse din scorul jucătorului"
+        >
+          {running === "points" ? (
+            <Loader2 className="size-3.5 animate-spin" />
+          ) : (
+            <Minus className="size-3.5" />
+          )}
+          Scade puncte
+        </button>
+      </form>
 
       {newPassword ? (
         <div className="mt-2 rounded-xl border border-acid/25 bg-acid/10 p-2.5">

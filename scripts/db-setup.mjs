@@ -29,7 +29,7 @@ await client.connect();
 const schemaPath = path.join(process.cwd(), "supabase", "schema.sql");
 const sql = await readFile(schemaPath, "utf8");
 
-console.log("Rulez schema + seed (50 misiuni)...");
+console.log("Rulez schema + seed (60 misiuni)...");
 await client.query(sql);
 
 const { rows } = await client.query(

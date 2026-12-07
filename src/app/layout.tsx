@@ -18,7 +18,7 @@ const bricolage = Bricolage_Grotesque({
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
-const title = "ZiuaLuiRaresica — 50 de misiuni secrete";
+const title = "ZiuaLuiRaresica — 60 de misiuni secrete";
 const description =
   "Un joc de petrecere cu misiuni secrete, clasament live și skip doar dacă țipi în microfon. Fără dovezi, pe încredere.";
 
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 630,
-        alt: "ZiuaLuiRaresica — 50 de misiuni secrete",
+        alt: "ZiuaLuiRaresica — 60 de misiuni secrete",
       },
     ],
   },

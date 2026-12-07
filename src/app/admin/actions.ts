@@ -9,7 +9,7 @@ import { assignMissionToPlayer } from "@/lib/missions";
 import { destroyAdminSession, isAdmin } from "@/lib/session";
 
 export type AdminActionResult =
-  | { ok: true; password?: string }
+  | { ok: true; password?: string; score?: number }
   | { ok: false; error: string };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -62,6 +62,49 @@ export async function forceNewMissionAction(playerId: string): Promise<AdminActi
 
   await assignMissionToPlayer(playerId, rows[0].current_mission_id);
   revalidatePath("/admin");
+  return { ok: true };
+}
+
+export async function subtractPlayerPointsAction(
+  playerId: string,
+  points: number,
+): Promise<AdminActionResult> {
+  const denied = await guardAdmin();
+  if (denied) return denied;
+  if (!UUID_PATTERN.test(playerId)) return { ok: false, error: "Jucător invalid." };
+  if (!Number.isInteger(points) || points < 1 || points > 10_000) {
+    return { ok: false, error: "Introdu un număr întreg între 1 și 10000." };
+  }
+
+  const result = await query<{ score: number }>(
+    `update players
+        set score = greatest(0, score - $2),
+            updated_at = now()
+      where id = $1
+      returning score`,
+    [playerId, points],
+  );
+
+  if (!result.rowCount) return { ok: false, error: "Jucătorul nu a fost găsit." };
+
+  revalidatePath("/admin");
+  revalidatePath("/clasament");
+  return { ok: true, score: result.rows[0]?.score ?? 0 };
+}
+
+export async function resetLeaderboardAction(): Promise<AdminActionResult> {
+  const denied = await guardAdmin();
+  if (denied) return denied;
+
+  await query(
+    `update players
+        set score = 0,
+            last_completed_at = null,
+            updated_at = now()`,
+  );
+
+  revalidatePath("/admin");
+  revalidatePath("/clasament");
   return { ok: true };
 }
 

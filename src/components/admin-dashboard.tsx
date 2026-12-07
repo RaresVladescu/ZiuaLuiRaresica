@@ -11,6 +11,7 @@ import {
 
 import { adminLogoutAction } from "@/app/admin/actions";
 import { AdminPlayerActions } from "@/components/admin-player-actions";
+import { AdminResetLeaderboard } from "@/components/admin-reset-leaderboard";
 import { AmbientBackground } from "@/components/ambient-background";
 import { Brand } from "@/components/brand";
 import { CategoryBadge } from "@/components/category-badge";
@@ -137,9 +138,12 @@ export function AdminDashboard({ data }: { data: AdminData }) {
               </p>
             </div>
 
-            <a href="/admin/export" className="btn btn-secondary btn-sm">
-              <Download className="size-4" /> Export CSV
-            </a>
+            <div className="flex flex-wrap items-start gap-2">
+              <AdminResetLeaderboard />
+              <a href="/admin/export" className="btn btn-secondary btn-sm">
+                <Download className="size-4" /> Export CSV
+              </a>
+            </div>
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
@@ -257,6 +261,14 @@ export function AdminDashboard({ data }: { data: AdminData }) {
             <div className="card p-4 text-xs leading-relaxed text-muted">
               <span className="font-semibold text-ink">Misiune nouă.</span> Folosește-o dacă
               microfonul nu merge sau misiunea e imposibilă în locația voastră.
+            </div>
+            <div className="card p-4 text-xs leading-relaxed text-muted">
+              <span className="font-semibold text-ink">Scade puncte.</span> Introduci câte
+              puncte vrei să scoți din scorul unui jucător. Scorul nu coboară sub 0.
+            </div>
+            <div className="card p-4 text-xs leading-relaxed text-muted">
+              <span className="font-semibold text-ink">Reset clasament.</span> Toate scorurile
+              devin 0, ca la începutul serii. Skip-urile rămân în statistici.
             </div>
           </div>
 
